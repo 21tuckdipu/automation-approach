@@ -12,7 +12,8 @@ test.describe("product-related-test-case",async()=>{
         const cardTotalCount = await  cardProduct.count() 
        
         expect(cardTotalCount).toBeGreaterThan(0);
-        await productPage.clickFirstCard()
+        await productPage.clickFirstCard();
+        await expect(productPage.getPage()).toHaveURL(/product_details/)
          expect(await productPage.returnAddToCartLocator()).toHaveCount(1);
          expect(await productPage.returnQuantityField()).toHaveCount(1)
         await productPage.pauseCurrentPage()
