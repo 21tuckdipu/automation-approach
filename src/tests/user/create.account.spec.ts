@@ -50,6 +50,16 @@ test("TC-01-USERCREATION",async({userSignUpPage , userCreationPage , accountCrea
     await expect(accountCreatedPage.returnDeleteButton()).toHaveCount(1);
 });
 
+test("Register User with Existing Email-ID",async({userSignUpPage})=>{
+    await userSignUpPage.gotoUserRegistration();
+    await userSignUpPage.waitForPageLoad();
+    await userSignUpPage.fillUserEmail("Whitney91@gmail.com");
+    await userSignUpPage.fillUserName("DipuSonar");
+    await userSignUpPage.clickSignUpButton();
+    await expect(userSignUpPage.returnGetByTextLocator("Email Address already exist!")).toHaveCount(1);
+
+})
+
 //npx playwright test user/create.account.spec.ts --headed
 //USERNAME : Eli | USEREMAIL : Eli.Boehm@gmail.com
 //USERNAME : Whitney | USEREMAIL : Whitney91@gmail.com | PASWORD: 9_uNg_Fwddm7pRA

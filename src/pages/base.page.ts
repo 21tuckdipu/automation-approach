@@ -6,6 +6,9 @@ export class Base {
     getPage(): Page {
         return this.page
     }
+    async openWebsite(){
+        await this.page.goto("/",{waitUntil:"load"})
+    }
 
     async pauseCurrentPage() {
         await this.page.pause();
@@ -20,5 +23,11 @@ export class Base {
     async reloadCurrentPage() {
         await this.page.reload();
     }
+
+    
+    returnGetByTextLocator(expectedResponse:string){
+        return this.page.getByText(expectedResponse)
+    }
+    
 
 }

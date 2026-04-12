@@ -22,9 +22,6 @@ export class LoginUserPage extends Base{
         return this.logoutButton;
     }
 
-    returnGetByTextLocator(expectedResponse:string){
-        return this.page.getByText(expectedResponse)
-    }
 
     async gotoLoginURL(){
         await this.page.goto(this.gotoLoginUrl);
@@ -40,6 +37,10 @@ export class LoginUserPage extends Base{
 
     async clickOnLoginButton(){
         await this.signInButton.click();
+    }
+
+    async clickOnLogOutBtn(){
+        await this.logoutButton.click();
     }
 
    

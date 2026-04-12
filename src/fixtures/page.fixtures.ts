@@ -1,11 +1,12 @@
 import{test as base} from "@playwright/test";
-import{UserSignUpPage , UserCreationPage, AccountCreatedPage , LoginUserPage} from "../pages/index.pages"
+import{UserSignUpPage , UserCreationPage, AccountCreatedPage , LoginUserPage , ProductPage} from "../pages/index.pages"
 
 type myFixtures = {
     userSignUpPage:UserSignUpPage,
     userCreationPage:UserCreationPage,
     accountCreatedPage :AccountCreatedPage,
-    loginUserPage:LoginUserPage
+    loginUserPage:LoginUserPage , 
+    productPage:ProductPage
 }
 
 export const test = base.extend<myFixtures>({
@@ -22,6 +23,9 @@ export const test = base.extend<myFixtures>({
     },
     loginUserPage:async({page},use)=>{
         await use(new LoginUserPage(page));
+    } ,
+    productPage:async({page},use)=>{
+        await use(new ProductPage(page));
     }
 
 });
